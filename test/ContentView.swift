@@ -1,30 +1,35 @@
-//
-//  ContentView.swift
-//  test
-//
-//  Created by Алексей Макаров on 19.03.2026.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @State private var colors = ["red", "green", "blue"]
+    @State private var selectedColor = 0
+    @State private var additionalSettings = false
+    
     var body: some View {
-        ZStack {
-            Image("Apple")
-            Text("Hello, Apple!")
-                .font(.largeTitle)
-                .background(Color.green)
-                .foregroundColor(.white)
-        }
-//        VStack (alignment: .center, spacing: 100) {
-//            Text("Hello, Swift!")
-//                .padding(.vertical, 50)
-//            Spacer()
-//                .frame(height: 3)
-//            Text("Hello")
-//        }
-    }
-}
+        NavigationStack{
+            Form {
+                Section(header: Text("colors")) {
+                    Picker(selection: $selectedColor, label: Text("Select a color")) {
+                        ForEach(0..<colors.count, id: \.self) {
+                            Text(self.colors[$0])
+                        }
+                    } .pickerStyle(SegmentedPickerStyle())
+                }
+                Toggle(isOn: $additionalSettings) {
+                    Text("Additional settings")
+                }
+                Button(action:{
+                    //
+                }) {
+                    Text("Save changes")
+                } .disabled(!additionalSettings)
+            } .navigationBarTitle("Settings")
+
+
+
+
+
+
 
 
 
@@ -49,6 +54,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
-
 
 
